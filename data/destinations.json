@@ -1,0 +1,186 @@
+{
+  "currency": "PKR",
+  "disclaimer": "All prices in this database are estimated planning averages in Pakistani Rupees (PKR), not guaranteed market prices. Actual fares, hotel tariffs, and seasonal rates may vary.",
+  "destinations": [
+    {
+      "name": "Murree",
+      "region": "Punjab (Galiyat)",
+      "category": "Mountains",
+      "transport_cost_per_person": 3500,
+      "accommodation_cost_per_room_night": 7500,
+      "food_cost_per_person_day": 2200,
+      "activities_cost_per_person": 1800,
+      "misc_cost": 1500,
+      "room_capacity": 3,
+      "supported_travel_categories": ["Budget", "Standard", "Premium"],
+      "supported_transport_options": ["Bus", "Private Car"],
+      "supported_accommodation_options": ["Guest House", "Standard Hotel", "Resort"],
+      "highlights": [
+        "Mall Road evening walk and local handicrafts",
+        "Patriata (New Murree) chairlift and cable car ride",
+        "Kashmir Point & Pindi Point scenic viewpoints",
+        "Bhurban pine forest trail and tea stop"
+      ]
+    },
+    {
+      "name": "Nathiagali",
+      "region": "Khyber Pakhtunkhwa (Galiyat)",
+      "category": "Mountains",
+      "transport_cost_per_person": 4200,
+      "accommodation_cost_per_room_night": 9000,
+      "food_cost_per_person_day": 2500,
+      "activities_cost_per_person": 2000,
+      "misc_cost": 1800,
+      "room_capacity": 3,
+      "supported_travel_categories": ["Budget", "Standard", "Premium"],
+      "supported_transport_options": ["Bus", "Private Car"],
+      "supported_accommodation_options": ["Guest House", "Standard Hotel", "Resort"],
+      "highlights": [
+        "Mushkpuri Top guided forest trek",
+        "Miranjani peak hiking trail",
+        "Ayubia Pipeline Track scenic walk",
+        "Nathiagali Bazaar & St. Matthew's Church"
+      ]
+    },
+    {
+      "name": "Swat",
+      "region": "Khyber Pakhtunkhwa",
+      "category": "Mountains",
+      "transport_cost_per_person": 5500,
+      "accommodation_cost_per_room_night": 8500,
+      "food_cost_per_person_day": 2300,
+      "activities_cost_per_person": 2500,
+      "misc_cost": 2000,
+      "room_capacity": 3,
+      "supported_travel_categories": ["Budget", "Standard", "Premium"],
+      "supported_transport_options": ["Bus", "Private Car"],
+      "supported_accommodation_options": ["Guest House", "Standard Hotel", "Resort"],
+      "highlights": [
+        "Malam Jabba ski resort & chairlift",
+        "Fizagat Park along the Swat River",
+        "Mingora Bazaar & Swat Archaeological Museum",
+        "White Palace Marghazar historical visit"
+      ]
+    },
+    {
+      "name": "Kalam",
+      "region": "Khyber Pakhtunkhwa (Upper Swat)",
+      "category": "Lakes & Nature",
+      "transport_cost_per_person": 7500,
+      "accommodation_cost_per_room_night": 10000,
+      "food_cost_per_person_day": 2600,
+      "activities_cost_per_person": 3200,
+      "misc_cost": 2500,
+      "room_capacity": 3,
+      "supported_travel_categories": ["Budget", "Standard", "Premium"],
+      "supported_transport_options": ["Bus", "Private Car"],
+      "supported_accommodation_options": ["Guest House", "Standard Hotel", "Resort"],
+      "highlights": [
+        "Mahodand Lake 4x4 jeep excursion & boating",
+        "Ushu Forest pine meadows & riverside picnic",
+        "Matiltan Waterfall & glacial stream views",
+        "Kalam Valley Bazaar & trout fish dinner"
+      ]
+    },
+    {
+      "name": "Hunza",
+      "region": "Gilgit-Baltistan",
+      "category": "Mountains",
+      "transport_cost_per_person": 14000,
+      "accommodation_cost_per_room_night": 12000,
+      "food_cost_per_person_day": 3000,
+      "activities_cost_per_person": 4000,
+      "misc_cost": 3500,
+      "room_capacity": 2,
+      "supported_travel_categories": ["Budget", "Standard", "Premium"],
+      "supported_transport_options": ["Bus", "Private Car", "Flight"],
+      "supported_accommodation_options": ["Guest House", "Standard Hotel", "Resort"],
+      "highlights": [
+        "Baltit Fort and Altit Fort heritage tour in Karimabad",
+        "Attabad Lake boating & Passu Cones viewpoint",
+        "Eagle's Nest (Duikar) sunrise and sunset panorama",
+        "Hussaini Suspension Bridge & Khunjerab excursion"
+      ]
+    },
+    {
+      "name": "Skardu",
+      "region": "Gilgit-Baltistan",
+      "category": "Lakes & Nature",
+      "transport_cost_per_person": 16000,
+      "accommodation_cost_per_room_night": 13000,
+      "food_cost_per_person_day": 3200,
+      "activities_cost_per_person": 4500,
+      "misc_cost": 3500,
+      "room_capacity": 2,
+      "supported_travel_categories": ["Budget", "Standard", "Premium"],
+      "supported_transport_options": ["Bus", "Private Car", "Flight"],
+      "supported_accommodation_options": ["Guest House", "Standard Hotel", "Resort"],
+      "highlights": [
+        "Shangrila Resort & Lower Kachura Lake",
+        "Upper Kachura Lake & Satpara Lake tour",
+        "Deosai National Park plains & Sheosar Lake",
+        "Shigar Fort & Katpana Cold Desert sunset"
+      ]
+    },
+    {
+      "name": "Naran",
+      "region": "Khyber Pakhtunkhwa (Kaghan Valley)",
+      "category": "Lakes & Nature",
+      "transport_cost_per_person": 6500,
+      "accommodation_cost_per_room_night": 9500,
+      "food_cost_per_person_day": 2500,
+      "activities_cost_per_person": 3000,
+      "misc_cost": 2200,
+      "room_capacity": 3,
+      "supported_travel_categories": ["Budget", "Standard", "Premium"],
+      "supported_transport_options": ["Bus", "Private Car"],
+      "supported_accommodation_options": ["Guest House", "Standard Hotel", "Resort"],
+      "highlights": [
+        "Lake Saif-ul-Malook jeep safari and boat ride",
+        "Lulusar Lake & Babusar Top scenic drive",
+        "Kunhar River rafting & Batakundi meadows",
+        "Naran Main Bazaar evening stroll"
+      ]
+    },
+    {
+      "name": "Lahore",
+      "region": "Punjab",
+      "category": "Historical Places",
+      "transport_cost_per_person": 4000,
+      "accommodation_cost_per_room_night": 8000,
+      "food_cost_per_person_day": 2400,
+      "activities_cost_per_person": 2200,
+      "misc_cost": 1500,
+      "room_capacity": 2,
+      "supported_travel_categories": ["Budget", "Standard", "Premium"],
+      "supported_transport_options": ["Bus", "Train", "Private Car", "Flight"],
+      "supported_accommodation_options": ["Guest House", "Standard Hotel", "Resort"],
+      "highlights": [
+        "Badshahi Mosque, Lahore Fort & Shish Mahal",
+        "Walled City heritage walk & Wazir Khan Mosque",
+        "Wagah Border flag-lowering ceremony",
+        "Shalimar Gardens, Lahore Museum & Food Street dinner"
+      ]
+    },
+    {
+      "name": "Islamabad",
+      "region": "Islamabad Capital Territory",
+      "category": "Historical Places",
+      "transport_cost_per_person": 3800,
+      "accommodation_cost_per_room_night": 8500,
+      "food_cost_per_person_day": 2500,
+      "activities_cost_per_person": 1800,
+      "misc_cost": 1500,
+      "room_capacity": 2,
+      "supported_travel_categories": ["Budget", "Standard", "Premium"],
+      "supported_transport_options": ["Bus", "Train", "Private Car", "Flight"],
+      "supported_accommodation_options": ["Guest House", "Standard Hotel", "Resort"],
+      "highlights": [
+        "Faisal Mosque & Daman-e-Koh Margalla viewpoint",
+        "Pakistan Monument & Lok Virsa Heritage Museum",
+        "Taxila Ancient Ruins & Museum day excursion",
+        "Rawal Lake Park & Saidpur Village heritage visit"
+      ]
+    }
+  ]
+}

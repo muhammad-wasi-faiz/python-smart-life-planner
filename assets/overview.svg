@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" width="1080" height="420" role="img" aria-label="Smart Life Planner System Overview">
+  <defs>
+    <marker id="arrowSlate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#475569"/>
+    </marker>
+    <style>
+      .sans { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      @keyframes dashMove {
+        to { stroke-dashoffset: -24; }
+      }
+      .flowLine { stroke-dasharray: 6 6; animation: dashMove 1.4s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="420" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="sans" font-size="22" font-weight="700" fill="#0F172A">Smart Life Planner — Architecture Overview</text>
+  <text x="540" y="56" text-anchor="middle" class="sans" font-size="13" fill="#475569">Two integrated planning modules unified by validation, JSON persistence, and confirmed ReportLab PDF reporting</text>
+
+  <!-- Color Legend -->
+  <g transform="translate(230, 72)">
+    <rect x="0" y="0" width="12" height="12" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="18" y="10.5" class="sans" font-size="11.5" fill="#334155">Input</text>
+    <rect x="85" y="0" width="12" height="12" rx="2" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+    <text x="103" y="10.5" class="sans" font-size="11.5" fill="#334155">Decision / Logic</text>
+    <rect x="220" y="0" width="12" height="12" rx="2" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="238" y="10.5" class="sans" font-size="11.5" fill="#334155">Success / Output</text>
+    <rect x="365" y="0" width="12" height="12" rx="2" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <text x="383" y="10.5" class="sans" font-size="11.5" fill="#334155">Warning / Draft</text>
+    <rect x="500" y="0" width="12" height="12" rx="2" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="518" y="10.5" class="sans" font-size="11.5" fill="#334155">Rejection / Overspent</text>
+  </g>
+
+  <!-- Card 1: Module 1 Pakistan Trip Planner -->
+  <g transform="translate(28, 102)">
+    <rect x="0" y="0" width="324" height="292" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="0" y="0" width="324" height="44" rx="12" fill="#EFF6FF"/>
+    <rect x="0" y="30" width="324" height="14" fill="#EFF6FF"/>
+    <text x="16" y="21" class="sans" font-size="14" font-weight="700" fill="#1D4ED8">Module 1: Pakistan Trip Planner</text>
+    <text x="16" y="37" class="sans" font-size="11.5" fill="#475569">services/trip_planner.py, trip_optimizer.py</text>
+
+    <text x="16" y="68" class="sans" font-size="12" font-weight="700" fill="#0F172A">Topic:</text>
+    <text x="64" y="68" class="sans" font-size="12" fill="#334155">Trip Costing, Feasibility &amp; Optimization</text>
+
+    <rect x="14" y="80" width="296" height="48" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+    <text x="24" y="98" class="sans" font-size="11.5" font-weight="700" fill="#1E40AF">Inputs:</text>
+    <text x="24" y="116" class="sans" font-size="11" fill="#1E3A8A">Budget (PKR), Pax, Destination, Days/Nights, Prefs</text>
+
+    <rect x="14" y="138" width="296" height="62" rx="6" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="24" y="156" class="sans" font-size="11.5" font-weight="700" fill="#5B21B6">Rules:</text>
+    <text x="24" y="172" class="sans" font-size="11" fill="#4C1D95">0 nights = PKR 0 stay; rooms = ceil(pax / cap);</text>
+    <text x="24" y="188" class="sans" font-size="11" fill="#4C1D95">10% emergency; alternatives strictly &lt;= budget</text>
+
+    <rect x="14" y="210" width="296" height="40" rx="6" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+    <text x="24" y="227" class="sans" font-size="11.5" font-weight="700" fill="#166534">Output:</text>
+    <text x="74" y="227" class="sans" font-size="11" fill="#14532D">Itemized Breakdown, Itinerary, PDF</text>
+    <text x="24" y="242" class="sans" font-size="10.5" fill="#15803D">Confirmed trips persisted to data/trips.json</text>
+
+    <text x="16" y="274" class="sans" font-size="11" font-weight="600" fill="#475569">Concepts: OOP, namedtuple, defaultdict, deque</text>
+  </g>
+
+  <!-- Card 2: Module 2 Monthly Budget Manager -->
+  <g transform="translate(378, 102)">
+    <rect x="0" y="0" width="324" height="292" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+    <rect x="0" y="0" width="324" height="44" rx="12" fill="#F5F3FF"/>
+    <rect x="0" y="30" width="324" height="14" fill="#F5F3FF"/>
+    <text x="16" y="21" class="sans" font-size="14" font-weight="700" fill="#6D28D9">Module 2: Monthly Budget Manager</text>
+    <text x="16" y="37" class="sans" font-size="11.5" fill="#475569">services/budget_manager.py, models/budget.py</text>
+
+    <text x="16" y="68" class="sans" font-size="12" font-weight="700" fill="#0F172A">Topic:</text>
+    <text x="64" y="68" class="sans" font-size="12" fill="#334155">Household &amp; Personal Finance Tracking</text>
+
+    <rect x="14" y="80" width="296" height="48" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+    <text x="24" y="98" class="sans" font-size="11.5" font-weight="700" fill="#1E40AF">Inputs:</text>
+    <text x="24" y="116" class="sans" font-size="11" fill="#1E3A8A">Month, Type, Available PKR, Planned &amp; Expenses</text>
+
+    <rect x="14" y="138" width="296" height="62" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="24" y="156" class="sans" font-size="11.5" font-weight="700" fill="#991B1B">Rules:</text>
+    <text x="24" y="172" class="sans" font-size="11" fill="#7F1D1D">Unique Expense IDs &amp; categories; detect category</text>
+    <text x="24" y="188" class="sans" font-size="11" fill="#7F1D1D">overspending (actual &gt; planned) &amp; over-allocation</text>
+
+    <rect x="14" y="210" width="296" height="40" rx="6" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+    <text x="24" y="227" class="sans" font-size="11.5" font-weight="700" fill="#166534">Output:</text>
+    <text x="74" y="227" class="sans" font-size="11" fill="#14532D">Savings %, Category Table, PDF</text>
+    <text x="24" y="242" class="sans" font-size="10.5" fill="#15803D">Budgets saved cleanly to data/budgets.json</text>
+
+    <text x="16" y="274" class="sans" font-size="11" font-weight="600" fill="#475569">Concepts: Counter, defaultdict, set, CRUD</text>
+  </g>
+
+  <!-- Card 3: Persistence, PDF & CLI -->
+  <g transform="translate(728, 102)">
+    <rect x="0" y="0" width="324" height="292" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+    <rect x="0" y="0" width="324" height="44" rx="12" fill="#F0FDF4"/>
+    <rect x="0" y="30" width="324" height="14" fill="#F0FDF4"/>
+    <text x="16" y="21" class="sans" font-size="14" font-weight="700" fill="#15803D">PDF Reports, Persistence &amp; CLI</text>
+    <text x="16" y="37" class="sans" font-size="11.5" fill="#475569">pdf/pdf_generator.py, utils/data_manager.py, main.py</text>
+
+    <text x="16" y="68" class="sans" font-size="12" font-weight="700" fill="#0F172A">Topic:</text>
+    <text x="64" y="68" class="sans" font-size="12" fill="#334155">ReportLab PDF, Validation &amp; Storage</text>
+
+    <rect x="14" y="80" width="296" height="48" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+    <text x="24" y="98" class="sans" font-size="11.5" font-weight="700" fill="#1E40AF">Inputs:</text>
+    <text x="24" y="116" class="sans" font-size="11" fill="#1E3A8A">Confirmed Trip/Budget + config/developer.json</text>
+
+    <rect x="14" y="138" width="296" height="62" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+    <text x="24" y="156" class="sans" font-size="11.5" font-weight="700" fill="#92400E">Rules:</text>
+    <text x="24" y="172" class="sans" font-size="11" fill="#78350F">Block PDF prior to confirmation; unique filenames;</text>
+    <text x="24" y="188" class="sans" font-size="11" fill="#78350F">validate email; safe corrupt/empty JSON recovery</text>
+
+    <rect x="14" y="210" width="296" height="40" rx="6" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+    <text x="24" y="227" class="sans" font-size="11.5" font-weight="700" fill="#166534">Output:</text>
+    <text x="74" y="227" class="sans" font-size="11" fill="#14532D">Multi-page PDF + Page X of Y Footer</text>
+    <text x="24" y="242" class="sans" font-size="10.5" fill="#15803D">Indexed in data/reports.json; 96 Pytest checks</text>
+
+    <text x="16" y="274" class="sans" font-size="11" font-weight="600" fill="#475569">Concepts: Inheritance, ReportLab, Pytest, Exceptions</text>
+  </g>
+
+  <!-- Animated connectors between cards -->
+  <line x1="352" y1="248" x2="376" y2="248" stroke="#475569" stroke-width="2" class="flowLine" marker-end="url(#arrowSlate)"/>
+  <line x1="702" y1="248" x2="726" y2="248" stroke="#475569" stroke-width="2" class="flowLine" marker-end="url(#arrowSlate)"/>
+</svg>
+

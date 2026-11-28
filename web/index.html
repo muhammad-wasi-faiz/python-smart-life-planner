@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Life Planner — Live App</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c5c;
+      --accent: #1d7874;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #34d399;
+      --blue: #60a5fa;
+      --blue-bg: #172554;
+      --green: #4ade80;
+      --green-bg: #052e16;
+      --amber: #fbbf24;
+      --amber-bg: #451a03;
+      --red: #f87171;
+      --red-bg: #450a0a;
+      --purple: #a78bfa;
+      --purple-bg: #2e1065;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(120deg, #0b253a, #0f4c5c, #1d7874);
+      color: #ffffff;
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-title h1 { margin: 0; font-size: 22px; }
+    .header-title p { margin: 2px 0 0; font-size: 13px; color: #cbd5e1; }
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .container { max-width: 1220px; margin: 20px auto 48px; padding: 0 16px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .tab-btn.active { color: #0b1120; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .card h2, .card h3 { margin: 0 0 12px; font-size: 17px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    button.btn {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: #0f4c5c; color: #fff; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-warning { background: #d97706; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-outline { background: transparent; border-color: var(--border) !important; color: var(--text); }
+    .btn-theme { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 7px 12px; border-radius: 7px; cursor: pointer; font-weight: 600; }
+    .toast {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: none;
+    }
+    .toast.show { display: block; }
+    .toast.ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+    .toast.err { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+    .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    th, td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    td.num, th.num { text-align: right; }
+    .row-overspent { background: var(--red-bg); }
+    .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .kpi .k-label { font-size: 11.5px; color: var(--muted); }
+    .kpi .k-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .alt-box {
+      border: 1px solid var(--amber);
+      background: var(--amber-bg);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .alt-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(217, 119, 6, 0.25);
+      font-size: 12.5px;
+    }
+    .alt-item:first-of-type { border-top: none; }
+    .itinerary-day {
+      border-left: 3px solid var(--accent);
+      padding: 6px 12px;
+      margin-bottom: 10px;
+      background: var(--surface);
+      border-radius: 0 8px 8px 0;
+    }
+    .itinerary-day ul { margin: 4px 0; padding-left: 18px; font-size: 12.5px; }
+    .scroll-table { max-height: 310px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>Smart Life Planner — Live Web App</h1>
+        <p>Pakistan Trip Planner &amp; Monthly Budget Manager with Dynamic Optimization &amp; Direct PDF Downloads</p>
+      </div>
+      <div class="header-actions">
+        <span class="badge badge-green">Live Local Server</span>
+        <button class="btn-theme" id="themeToggle">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast" role="alert"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="trip">1. Pakistan Trip Planner</button>
+      <button class="tab-btn" data-tab="budget">2. Monthly Budget Manager</button>
+      <button class="tab-btn" data-tab="reports">3. Previous Reports &amp; Destinations</button>
+      <button class="tab-btn" data-tab="developer">4. Developer Info</button>
+    </div>
+
+    <!-- PANEL 1: TRIP PLANNER -->
+    <section id="tab-trip" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <h2>Plan / Modify Pakistan Trip</h2>
+          <form id="tripForm">
+            <div class="form-grid">
+              <div>
+                <label for="tripBudget">Available Budget (PKR)</label>
+                <input id="tripBudget" type="number" step="0.01" min="1" value="90000" required />
+              </div>
+              <div>
+                <label for="tripTravellers">Travellers (1–50)</label>
+                <input id="tripTravellers" type="number" min="1" max="50" value="4" required />
+              </div>
+              <div>
+                <label for="tripDestType">Preferred Destination Type</label>
+                <select id="tripDestType"></select>
+              </div>
+              <div>
+                <label for="tripDest">Destination</label>
+                <select id="tripDest"></select>
+              </div>
+              <div>
+                <label for="tripDeparture">Departure City</label>
+                <input id="tripDeparture" type="text" value="Islamabad" required />
+              </div>
+              <div>
+                <label for="tripDays">Days (1–30)</label>
+                <input id="tripDays" type="number" min="1" max="30" value="4" required />
+              </div>
+              <div>
+                <label for="tripNights">Nights (0–Days)</label>
+                <input id="tripNights" type="number" min="0" max="30" value="3" required />
+              </div>
+              <div>
+                <label for="tripCategory">Travel Category</label>
+                <select id="tripCategory"></select>
+              </div>
+              <div>
+                <label for="tripTransport">Transportation</label>
+                <select id="tripTransport"></select>
+              </div>
+              <div>
+                <label for="tripAccommodation">Accommodation</label>
+                <select id="tripAccommodation"></select>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary" id="btnCreateTrip">Calculate New Draft</button>
+              <button type="button" class="btn btn-warning" id="btnModifyTrip" disabled>Apply Changes to Draft</button>
+              <button type="button" class="btn btn-success" id="btnConfirmTrip" disabled>Confirm &amp; Save Trip</button>
+              <button type="button" class="btn btn-danger" id="btnCancelTrip" disabled>Cancel Draft</button>
+              <button type="button" class="btn btn-primary" id="btnTripPdf" disabled>Download Trip PDF</button>
+            </div>
+          </form>
+          <p class="note" id="tripDisclaimer"></p>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+          <h3>Saved Confirmed Trips</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="savedTripsSelect"><option value="">No saved trips yet</option></select>
+            <button type="button" class="btn btn-outline" id="btnLoadTrip">Load</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2 style="margin:0;">Trip Evaluation &amp; Breakdown</h2>
+            <span id="tripStateBadge" class="badge badge-blue">No Plan</span>
+          </div>
+          <div id="tripEvaluationBody" style="margin-top:12px;">
+            <p class="note">Submit the form to calculate expenses, check feasibility, and view optimization recommendations.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h2>Day-Wise Itinerary</h2>
+        <div id="tripItineraryBody"><p class="note">Itinerary will appear here once a trip is evaluated.</p></div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: MONTHLY BUDGET MANAGER -->
+    <section id="tab-budget" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h2>Create or Load Monthly Budget</h2>
+          <form id="budgetCreateForm">
+            <div class="form-grid">
+              <div>
+                <label for="budgetMonth">Budget Month (YYYY-MM)</label>
+                <input id="budgetMonth" type="text" value="2026-11" placeholder="2026-11" required />
+              </div>
+              <div>
+                <label for="budgetType">Budget Type</label>
+                <select id="budgetType"></select>
+              </div>
+              <div>
+                <label for="budgetAvailable">Available Amount (PKR)</label>
+                <input id="budgetAvailable" type="number" step="0.01" min="1" value="90000" required />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Create Monthly Budget</button>
+              <button type="button" class="btn btn-success" id="btnConfirmBudget" disabled>Confirm Budget</button>
+              <button type="button" class="btn btn-primary" id="btnBudgetPdf" disabled>Download Budget PDF</button>
+            </div>
+          </form>
+
+          <div style="display:flex;gap:8px;align-items:center;margin-top:14px;">
+            <select id="savedBudgetsSelect"><option value="">No saved budgets yet</option></select>
+            <button type="button" class="btn btn-outline" id="btnLoadBudget">Load Budget</button>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+          <h3>Manage Categories</h3>
+          <form id="addCategoryForm" class="form-grid">
+            <div>
+              <label for="customCatName">Custom Category Name</label>
+              <input id="customCatName" type="text" placeholder="e.g., Solar Maintenance" required />
+            </div>
+            <div>
+              <label for="customCatPlanned">Planned Amount (PKR)</label>
+              <input id="customCatPlanned" type="number" step="0.01" min="0" value="0" required />
+            </div>
+            <div style="align-self:end;">
+              <button type="submit" class="btn btn-outline" id="btnAddCat" disabled>Add Category</button>
+            </div>
+          </form>
+
+          <form id="setPlannedForm" class="form-grid" style="margin-top:10px;">
+            <div>
+              <label for="plannedCatSelect">Category</label>
+              <select id="plannedCatSelect"></select>
+            </div>
+            <div>
+              <label for="plannedCatAmount">Planned Amount (PKR)</label>
+              <input id="plannedCatAmount" type="number" step="0.01" min="0" value="0" required />
+            </div>
+            <div style="align-self:end;display:flex;gap:6px;">
+              <button type="submit" class="btn btn-outline" id="btnSetPlanned" disabled>Set Planned</button>
+              <button type="button" class="btn btn-danger" id="btnRemoveCat" disabled>Remove</button>
+            </div>
+          </form>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+          <h3>Record Actual Expense</h3>
+          <form id="expenseForm" class="form-grid">
+            <div>
+              <label for="expCategory">Category</label>
+              <select id="expCategory"></select>
+            </div>
+            <div>
+              <label for="expAmount">Amount (PKR)</label>
+              <input id="expAmount" type="number" step="0.01" min="0.01" required />
+            </div>
+            <div>
+              <label for="expDesc">Description</label>
+              <input id="expDesc" type="text" placeholder="e.g., Weekly groceries" required />
+            </div>
+            <div>
+              <label for="expDate">Date (YYYY-MM-DD)</label>
+              <input id="expDate" type="date" value="2026-11-28" required />
+            </div>
+            <div style="align-self:end;">
+              <button type="submit" class="btn btn-primary" id="btnAddExpense" disabled>Add Expense</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2 style="margin:0;">Monthly Financial Summary</h2>
+            <span id="budgetStateBadge" class="badge badge-blue">No Budget</span>
+          </div>
+          <div id="budgetSummaryBody" style="margin-top:12px;">
+            <p class="note">Create or load a monthly budget to manage allocations, track spending, and detect overspending.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h2>Recorded Expenses</h2>
+        <div class="scroll-table" id="budgetExpensesBody">
+          <p class="note">No expenses recorded yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: REPORTS & DESTINATIONS -->
+    <section id="tab-reports" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h2>Previously Generated PDF Reports</h2>
+          <div id="reportsListBody"></div>
+        </div>
+        <div class="card">
+          <h2>Pakistan Destination Database</h2>
+          <p class="note" id="dbDisclaimer"></p>
+          <div class="scroll-table" id="destinationsTableBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: DEVELOPER -->
+    <section id="tab-developer" class="panel">
+      <div class="card" style="max-width:560px;">
+        <h2>Developer Configuration</h2>
+        <div id="developerBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let appState = null;
+
+    const fmtPKR = (v) => {
+      const n = Number(v || 0);
+      const abs = Math.abs(n).toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return n < 0 ? `-PKR ${abs}` : `PKR ${abs}`;
+    };
+
+    const showToast = (msg, isError = false) => {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = `toast show ${isError ? "err" : "ok"}`;
+    };
+
+    async function api(url, method = "GET", payload = null) {
+      const opts = { method, headers: {} };
+      if (payload !== null) {
+        opts.headers["Content-Type"] = "application/json";
+        opts.body = JSON.stringify(payload);
+      }
+      const res = await fetch(url, opts);
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || `Request failed (${res.status})`);
+      }
+      return data;
+    }
+
+    function setOptions(selectEl, items, currentValue = null) {
+      selectEl.innerHTML = "";
+      for (const item of items) {
+        const opt = document.createElement("option");
+        opt.value = item;
+        opt.textContent = item;
+        selectEl.appendChild(opt);
+      }
+      if (currentValue && items.includes(currentValue)) {
+        selectEl.value = currentValue;
+      }
+    }
+
+    function syncDestinationOptions(preserveCurrent = true) {
+      if (!appState) return;
+      const destType = document.getElementById("tripDestType").value;
+      const filtered = destType === "Any"
+        ? appState.destinations
+        : appState.destinations.filter((d) => d.category === destType);
+      const destSel = document.getElementById("tripDest");
+      const prevDest = preserveCurrent ? destSel.value : null;
+      setOptions(destSel, filtered.map((d) => d.name), prevDest);
+      syncDestinationCapabilities(preserveCurrent);
+    }
+
+    function syncDestinationCapabilities(preserveCurrent = true) {
+      if (!appState) return;
+      const destName = document.getElementById("tripDest").value;
+      const dest = appState.destinations.find((d) => d.name === destName);
+      if (!dest) return;
+      const catSel = document.getElementById("tripCategory");
+      const transSel = document.getElementById("tripTransport");
+      const accSel = document.getElementById("tripAccommodation");
+      setOptions(catSel, dest.supported_travel_categories, preserveCurrent ? catSel.value : "Standard");
+      setOptions(transSel, dest.supported_transport_options, preserveCurrent ? transSel.value : null);
+      setOptions(accSel, dest.supported_accommodation_options, preserveCurrent ? accSel.value : "Standard Hotel");
+    }
+
+    function renderTripPanel() {
+      const trip = appState.trip;
+      document.getElementById("tripDisclaimer").textContent = appState.disclaimer;
+
+      const savedSel = document.getElementById("savedTripsSelect");
+      savedSel.innerHTML = trip.confirmed_trips.length
+        ? trip.confirmed_trips.map((t) => `<option value="${t.trip_id}">[${t.trip_id}] ${t.destination_name} (${t.days}D/${t.nights}N, ${t.travellers} pax)</option>`).join("")
+        : '<option value="">No saved trips yet</option>';
+
+      const hasPlan = Boolean(trip.current);
+      const hasDraft = trip.has_draft;
+      const isConfirmedActive = trip.has_confirmed_active;
+
+      document.getElementById("btnModifyTrip").disabled = !hasPlan;
+      document.getElementById("btnConfirmTrip").disabled = !hasDraft;
+      document.getElementById("btnCancelTrip").disabled = !hasDraft;
+      document.getElementById("btnTripPdf").disabled = !isConfirmedActive;
+
+      const badge = document.getElementById("tripStateBadge");
+      const body = document.getElementById("tripEvaluationBody");
+      const itBody = document.getElementById("tripItineraryBody");
+
+      if (!trip.current) {
+        badge.className = "badge badge-blue";
+        badge.textContent = "No Plan";
+        body.innerHTML = '<p class="note">Submit the form to calculate expenses, check feasibility, and view optimization recommendations.</p>';
+        itBody.innerHTML = '<p class="note">Itinerary will appear here once a trip is evaluated.</p>';
+        return;
+      }
+
+      const plan = trip.current.plan;
+      const cb = plan.cost_breakdown;
+      const feas = trip.current.feasibility;
+      const opt = trip.current.optimization;
+
+      // Sync form values to current plan
+      document.getElementById("tripBudget").value = plan.available_budget;
+      document.getElementById("tripTravellers").value = plan.travellers;
+      document.getElementById("tripDestType").value = plan.destination_type;
+      syncDestinationOptions(false);
+      document.getElementById("tripDest").value = plan.destination_name;
+      syncDestinationCapabilities(false);
+      document.getElementById("tripDeparture").value = plan.departure_city;
+      document.getElementById("tripDays").value = plan.days;
+      document.getElementById("tripNights").value = plan.nights;
+      document.getElementById("tripCategory").value = plan.travel_category;
+      document.getElementById("tripTransport").value = plan.transport_preference;
+      document.getElementById("tripAccommodation").value = plan.accommodation_preference;
+
+      badge.className = `badge ${hasDraft ? "badge-amber" : "badge-green"}`;
+      badge.textContent = hasDraft ? `Draft (${plan.trip_id})` : `Confirmed (${plan.trip_id})`;
+
+      const statusBadge = feas.is_feasible ? "badge-green" : "badge-red";
+      const balanceTitle = cb.shortage > 0 ? "Budget Shortage" : "Remaining Balance";
+      const balanceVal = cb.shortage > 0 ? fmtPKR(cb.shortage) : fmtPKR(cb.remaining_budget);
+
+      let html = `
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Feasibility</div><div class="k-val"><span class="badge ${statusBadge}">${feas.status}</span></div></div>
+          <div class="kpi"><div class="k-label">Total Estimated Cost</div><div class="k-val">${fmtPKR(cb.total_cost)}</div></div>
+          <div class="kpi"><div class="k-label">Cost Per Person</div><div class="k-val">${fmtPKR(cb.cost_per_person)}</div></div>
+          <div class="kpi"><div class="k-label">${balanceTitle}</div><div class="k-val">${balanceVal}</div></div>
+        </div>
+        <p style="font-size:13px;margin:6px 0;"><strong>${feas.message}</strong></p>
+        ${feas.explanation_notes.map((n) => `<p class="note" style="margin:2px 0;">• ${n}</p>`).join("")}
+        <table>
+          <thead><tr><th>Expense Component</th><th class="num">Amount (PKR)</th></tr></thead>
+          <tbody>
+            <tr><td>Transportation (${fmtPKR(cb.transportation_cost_per_person)} × ${plan.travellers})</td><td class="num">${fmtPKR(cb.transportation_cost)}</td></tr>
+            <tr><td>Accommodation (${cb.required_rooms} room(s) × ${plan.nights} night(s))</td><td class="num">${fmtPKR(cb.accommodation_cost)}</td></tr>
+            <tr><td>Food (${fmtPKR(cb.food_cost_per_person_day)} × ${plan.travellers} × ${plan.days} day(s))</td><td class="num">${fmtPKR(cb.food_cost)}</td></tr>
+            <tr><td>Activities &amp; Sightseeing</td><td class="num">${fmtPKR(cb.activities_cost)}</td></tr>
+            <tr><td>Miscellaneous</td><td class="num">${fmtPKR(cb.misc_cost)}</td></tr>
+            <tr><td>Emergency Allowance (10%)</td><td class="num">${fmtPKR(cb.emergency_allowance)}</td></tr>
+            <tr><th>Total Estimated Cost</th><th class="num">${fmtPKR(cb.total_cost)}</th></tr>
+          </tbody>
+        </table>
+      `;
+
+      if (opt && opt.is_over_budget) {
+        html += `<div class="alt-box">
+          <strong>Optimization Recommendations</strong>
+          <p class="note" style="margin:4px 0 8px;">Minimum required budget: <strong>${fmtPKR(opt.budget_increase.minimum_required_budget)}</strong> (+${fmtPKR(opt.budget_increase.additional_budget_needed)} needed). ${opt.summary_message}</p>`;
+        for (const alt of opt.ranked_alternatives.slice(0, 6)) {
+          html += `<div class="alt-item">
+            <div>
+              <strong>${alt.strategy}:</strong> ${alt.description}<br/>
+              <span class="note">${alt.travellers} pax · ${alt.days}D/${alt.nights}N · ${alt.travel_category}/${alt.transport_preference}/${alt.accommodation_preference} · Cost: <strong>${fmtPKR(alt.total_cost)}</strong> · Left: ${fmtPKR(alt.remaining_budget)} (Score ${alt.score})</span>
+            </div>
+            <button class="btn btn-warning" onclick="applyAlt(${alt.index})">Apply</button>
+          </div>`;
+        }
+        html += `</div>`;
+      }
+
+      body.innerHTML = html;
+
+      itBody.innerHTML = plan.itinerary.map((d) => `
+        <div class="itinerary-day">
+          <strong>Day ${d.day}: ${d.title}</strong>
+          <ul>${d.activities.map((a) => `<li>${a}</li>`).join("")}</ul>
+          <div class="note"><strong>Stay:</strong> ${d.stay}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderBudgetPanel() {
+      const bState = appState.budget;
+      const savedSel = document.getElementById("savedBudgetsSelect");
+      savedSel.innerHTML = bState.saved_budgets.length
+        ? bState.saved_budgets.map((b) => `<option value="${b.budget_id}">[${b.budget_id}] ${b.month} · ${b.budget_type} (${fmtPKR(b.total_available)})</option>`).join("")
+        : '<option value="">No saved budgets yet</option>';
+
+      const hasBudget = Boolean(bState.current);
+      ["btnAddCat", "btnSetPlanned", "btnRemoveCat", "btnAddExpense", "btnConfirmBudget"].forEach((id) => {
+        document.getElementById(id).disabled = !hasBudget;
+      });
+
+      const badge = document.getElementById("budgetStateBadge");
+      const sumBody = document.getElementById("budgetSummaryBody");
+      const expBody = document.getElementById("budgetExpensesBody");
+
+      if (!hasBudget) {
+        badge.className = "badge badge-blue";
+        badge.textContent = "No Budget";
+        document.getElementById("btnBudgetPdf").disabled = true;
+        sumBody.innerHTML = '<p class="note">Create or load a monthly budget to manage allocations, track spending, and detect overspending.</p>';
+        expBody.innerHTML = '<p class="note">No expenses recorded yet.</p>';
+        return;
+      }
+
+      const b = bState.current.budget;
+      const s = bState.current.summary;
+      const cats = Object.keys(b.categories);
+      setOptions(document.getElementById("plannedCatSelect"), cats, document.getElementById("plannedCatSelect").value);
+      setOptions(document.getElementById("expCategory"), cats, document.getElementById("expCategory").value);
+
+      document.getElementById("btnBudgetPdf").disabled = !b.confirmed;
+      badge.className = `badge ${b.confirmed ? "badge-green" : "badge-amber"}`;
+      badge.textContent = b.confirmed ? `Confirmed (${b.budget_id})` : `Draft (${b.budget_id})`;
+
+      let alerts = "";
+      if (s.is_overall_overspent) {
+        alerts += `<p style="color:var(--red);font-weight:700;font-size:13px;">Alert: Overall spending exceeds available budget by ${fmtPKR(Math.abs(s.remaining_balance))}.</p>`;
+      }
+      if (s.is_over_allocated) {
+        alerts += `<p style="color:var(--amber);font-weight:700;font-size:13px;">Warning: Planned allocations exceed available budget by ${fmtPKR(Math.abs(s.unallocated_amount))}.</p>`;
+      }
+
+      sumBody.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Available</div><div class="k-val">${fmtPKR(s.total_available)}</div></div>
+          <div class="kpi"><div class="k-label">Total Planned</div><div class="k-val">${fmtPKR(s.total_planned)}</div></div>
+          <div class="kpi"><div class="k-label">Total Actual</div><div class="k-val">${fmtPKR(s.total_actual)}</div></div>
+          <div class="kpi"><div class="k-label">Savings (${s.savings_percentage.toFixed(2)}%)</div><div class="k-val">${fmtPKR(s.savings)}</div></div>
+        </div>
+        ${alerts}
+        <div class="scroll-table">
+          <table>
+            <thead><tr><th>Category</th><th class="num">Planned</th><th class="num">Actual</th><th class="num">Diff</th><th>Status</th></tr></thead>
+            <tbody>
+              ${s.category_breakdowns.map((c) => `
+                <tr class="${c.is_overspent ? "row-overspent" : ""}">
+                  <td>${c.category}</td>
+                  <td class="num">${fmtPKR(c.planned)}</td>
+                  <td class="num">${fmtPKR(c.actual)}</td>
+                  <td class="num">${fmtPKR(c.difference)}</td>
+                  <td><span class="badge ${c.is_overspent ? "badge-red" : "badge-green"}">${c.is_overspent ? "OVERSPENT" : "OK"}</span></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      if (!b.expenses.length) {
+        expBody.innerHTML = '<p class="note">No expenses recorded for this budget yet.</p>';
+      } else {
+        expBody.innerHTML = `
+          <table>
+            <thead><tr><th>ID</th><th>Date</th><th>Category</th><th>Description</th><th class="num">Amount</th><th>Actions</th></tr></thead>
+            <tbody>
+              ${b.expenses.map((e) => `
+                <tr>
+                  <td><code>${e.expense_id}</code></td>
+                  <td>${e.date}</td>
+                  <td>${e.category}</td>
+                  <td>${e.description}</td>
+                  <td class="num">${fmtPKR(e.amount)}</td>
+                  <td>
+                    <button class="btn btn-outline" onclick="editExpense('${e.expense_id}', ${e.amount}, '${e.description.replace(/'/g, "\\'")}', '${e.date}')">Edit</button>
+                    <button class="btn btn-danger" onclick="deleteExpense('${e.expense_id}')">Delete</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    function renderReportsAndDev() {
+      const repEl = document.getElementById("reportsListBody");
+      if (!appState.reports.length) {
+        repEl.innerHTML = '<p class="note">No PDF reports generated yet. Confirm a Trip Plan or Monthly Budget and click Download PDF.</p>';
+      } else {
+        repEl.innerHTML = `
+          <table>
+            <thead><tr><th>Report ID</th><th>Type</th><th>Title</th><th>Action</th></tr></thead>
+            <tbody>
+              ${appState.reports.map((r) => `
+                <tr>
+                  <td><code>${r.report_id}</code></td>
+                  <td>${r.report_type}</td>
+                  <td>${r.title}<br/><span class="note">${r.generated_at}</span></td>
+                  <td>${r.exists ? `<a class="btn btn-primary" style="text-decoration:none;display:inline-block;" href="/api/reports/download?report_id=${encodeURIComponent(r.report_id)}">Download PDF</a>` : '<span class="note">Missing</span>'}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      document.getElementById("dbDisclaimer").textContent = appState.disclaimer;
+      document.getElementById("destinationsTableBody").innerHTML = `
+        <table>
+          <thead><tr><th>Name</th><th>Category</th><th class="num">Transport</th><th class="num">Room/Night</th><th class="num">Food/Day</th><th class="num">Cap</th></tr></thead>
+          <tbody>
+            ${appState.destinations.map((d) => `
+              <tr>
+                <td><strong>${d.name}</strong><br/><span class="note">${d.region}</span></td>
+                <td>${d.category}</td>
+                <td class="num">${fmtPKR(d.transport_cost_per_person)}</td>
+                <td class="num">${fmtPKR(d.accommodation_cost_per_room_night)}</td>
+                <td class="num">${fmtPKR(d.food_cost_per_person_day)}</td>
+                <td class="num">${d.room_capacity}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      const devEl = document.getElementById("developerBody");
+      if (appState.developer_error) {
+        devEl.innerHTML = `<p style="color:var(--red);font-weight:600;">${appState.developer_error}</p>`;
+      } else if (appState.developer) {
+        devEl.innerHTML = `
+          <table>
+            <tbody>
+              <tr><th>Developer Name</th><td>${appState.developer.developer_name}</td></tr>
+              <tr><th>GitHub Username</th><td><code>@${appState.developer.github_username}</code></td></tr>
+              <tr><th>Email</th><td>${appState.developer.email}</td></tr>
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    function renderAll() {
+      renderTripPanel();
+      renderBudgetPanel();
+      renderReportsAndDev();
+    }
+
+    async function init() {
+      const res = await api("/api/state");
+      appState = res.state;
+      setOptions(document.getElementById("tripDestType"), appState.constants.destination_types, "Any");
+      setOptions(document.getElementById("budgetType"), appState.constants.budget_types, "Home & Kitchen");
+      syncDestinationOptions(false);
+      renderAll();
+    }
+
+    async function downloadFromEndpoint(url) {
+      const res = await fetch(url);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ error: "Failed to download PDF." }));
+        throw new Error(err.error || "Failed to download PDF.");
+      }
+      const blob = await res.blob();
+      const disp = res.headers.get("Content-Disposition") || "";
+      const match = disp.match(/filename="([^"]+)"/);
+      const filename = match ? match[1] : "report.pdf";
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(objUrl);
+      showToast(`Downloaded ${filename}`);
+      const refreshed = await api("/api/state");
+      appState = refreshed.state;
+      renderAll();
+    }
+
+    // Event bindings
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", (e) => {
+      const root = document.documentElement;
+      const dark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", dark ? "light" : "dark");
+      e.target.textContent = dark ? "Dark Mode" : "Light Mode";
+    });
+
+    document.getElementById("tripDestType").addEventListener("change", () => syncDestinationOptions(true));
+    document.getElementById("tripDest").addEventListener("change", () => syncDestinationCapabilities(true));
+
+    const tripPayload = () => ({
+      available_budget: document.getElementById("tripBudget").value,
+      travellers: document.getElementById("tripTravellers").value,
+      destination_type: document.getElementById("tripDestType").value,
+      destination_name: document.getElementById("tripDest").value,
+      departure_city: document.getElementById("tripDeparture").value,
+      days: document.getElementById("tripDays").value,
+      nights: document.getElementById("tripNights").value,
+      travel_category: document.getElementById("tripCategory").value,
+      transport_preference: document.getElementById("tripTransport").value,
+      accommodation_preference: document.getElementById("tripAccommodation").value,
+    });
+
+    document.getElementById("tripForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const res = await api("/api/trip/create", "POST", tripPayload());
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    });
+
+    document.getElementById("btnModifyTrip").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/trip/modify", "POST", tripPayload());
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    });
+
+    document.getElementById("btnConfirmTrip").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/trip/confirm", "POST", {});
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    });
+
+    document.getElementById("btnCancelTrip").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/trip/cancel", "POST", {});
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    });
+
+    document.getElementById("btnLoadTrip").addEventListener("click", async () => {
+      const tripId = document.getElementById("savedTripsSelect").value;
+      if (!tripId) return;
+      try {
+        const res = await api("/api/trip/select", "POST", { trip_id: tripId });
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    });
+
+    document.getElementById("btnTripPdf").addEventListener("click", async () => {
+      try { await downloadFromEndpoint("/api/trip/pdf"); } catch (err) { showToast(err.message, true); }
+    });
+
+    window.applyAlt = async (index) => {
+      try {
+        const res = await api("/api/trip/apply-alternative", "POST", { index });
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    };
+
+    document.getElementById("budgetCreateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const res = await api("/api/budget/create", "POST", {
+          month: document.getElementById("budgetMonth").value,
+          budget_type: document.getElementById("budgetType").value,
+          total_available: document.getElementById("budgetAvailable").value,
+        });
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    });
+
+    document.getElementById("btnLoadBudget").addEventListener("click", async () => {
+      const budgetId = document.getElementById("savedBudgetsSelect").value;
+      if (!budgetId) return;
+      try {
+        const res = await api("/api/budget/select", "POST", { budget_id: budgetId });
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    });
+
+    document.getElementById("addCategoryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const res = await api("/api/budget/category/add", "POST", {
+          category_name: document.getElementById("customCatName").value,
+          planned_amount: document.getElementById("customCatPlanned").value,
+        });
+        document.getElementById("customCatName").value = "";
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    });
+
+    document.getElementById("setPlannedForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const res = await api("/api/budget/category/planned", "POST", {
+          category_name: document.getElementById("plannedCatSelect").value,
+          planned_amount: document.getElementById("plannedCatAmount").value,
+        });
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    });
+
+    document.getElementById("btnRemoveCat").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/budget/category/remove", "POST", {
+          category_name: document.getElementById("plannedCatSelect").value,
+        });
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    });
+
+    document.getElementById("expenseForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const res = await api("/api/budget/expense/add", "POST", {
+          category: document.getElementById("expCategory").value,
+          amount: document.getElementById("expAmount").value,
+          description: document.getElementById("expDesc").value,
+          date: document.getElementById("expDate").value,
+        });
+        document.getElementById("expAmount").value = "";
+        document.getElementById("expDesc").value = "";
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    });
+
+    window.editExpense = async (id, currentAmt, currentDesc, currentDate) => {
+      const amt = prompt(`New amount (PKR) for ${id}:`, currentAmt);
+      if (amt === null) return;
+      const desc = prompt(`New description for ${id}:`, currentDesc);
+      if (desc === null) return;
+      const date = prompt(`New date (YYYY-MM-DD) for ${id}:`, currentDate);
+      if (date === null) return;
+      try {
+        const res = await api("/api/budget/expense/update", "POST", {
+          expense_id: id, amount: amt, description: desc, date
+        });
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    };
+
+    window.deleteExpense = async (id) => {
+      try {
+        const res = await api("/api/budget/expense/delete", "POST", { expense_id: id });
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    };
+
+    document.getElementById("btnConfirmBudget").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/budget/confirm", "POST", {});
+        appState = res.state;
+        renderAll();
+        showToast(res.message);
+      } catch (err) { showToast(err.message, true); }
+    });
+
+    document.getElementById("btnBudgetPdf").addEventListener("click", async () => {
+      try { await downloadFromEndpoint("/api/budget/pdf"); } catch (err) { showToast(err.message, true); }
+    });
+
+    init().catch((err) => showToast(err.message, true));
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 650" width="980" height="650" role="img" aria-label="Monthly Budget Manager Flowchart">
+  <defs>
+    <marker id="bArrBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#2563EB"/></marker>
+    <marker id="bArrPurple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#7C3AED"/></marker>
+    <marker id="bArrGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#16A34A"/></marker>
+    <marker id="bArrRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#DC2626"/></marker>
+    <marker id="bArrAmber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#D97706"/></marker>
+    <style>
+      .sans { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      @keyframes flowDash { to { stroke-dashoffset: -20; } }
+      .pulse { stroke-dasharray: 5 5; animation: flowDash 1.3s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="980" height="650" fill="#FFFFFF"/>
+
+  <text x="490" y="32" text-anchor="middle" class="sans" font-size="20" font-weight="700" fill="#0F172A">Module 2: Monthly Budget Manager — Program Flow</text>
+  <text x="490" y="52" text-anchor="middle" class="sans" font-size="12.5" fill="#475569">Budget setup, category allocations, expense CRUD, overspending analysis, and confirmed PDF generation</text>
+
+  <!-- Start -->
+  <rect x="380" y="72" width="220" height="38" rx="19" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="490" y="96" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1E40AF">Start Budget Manager</text>
+
+  <!-- Step 1: Create or Load -->
+  <line x1="490" y1="110" x2="490" y2="132" stroke="#2563EB" stroke-width="2" class="pulse" marker-end="url(#bArrBlue)"/>
+  <rect x="285" y="134" width="410" height="52" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="490" y="156" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1E40AF">Create or Load Monthly Budget</text>
+  <text x="490" y="174" text-anchor="middle" class="sans" font-size="11.5" fill="#1E3A8A">Month (YYYY-MM), Type (Home &amp; Kitchen / Personal Finance), PKR</text>
+
+  <!-- Decision 1: Valid Budget & Month -->
+  <line x1="490" y1="186" x2="490" y2="208" stroke="#7C3AED" stroke-width="2" class="pulse" marker-end="url(#bArrPurple)"/>
+  <polygon points="490,210 620,248 490,286 360,248" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="490" y="244" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#5B21B6">Amount &gt; 0 &amp;</text>
+  <text x="490" y="260" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#5B21B6">Valid Month?</text>
+
+  <!-- Error loop -->
+  <line x1="360" y1="248" x2="258" y2="248" stroke="#DC2626" stroke-width="2" marker-end="url(#bArrRed)"/>
+  <text x="309" y="240" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#DC2626">No</text>
+  <rect x="42" y="220" width="214" height="56" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="149" y="244" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#991B1B">Reject Invalid Input</text>
+  <text x="149" y="262" text-anchor="middle" class="sans" font-size="11" fill="#7F1D1D">Display error &amp; re-prompt</text>
+  <path d="M 149 220 L 149 160 L 283 160" fill="none" stroke="#DC2626" stroke-width="1.8" class="pulse" marker-end="url(#bArrRed)"/>
+
+  <!-- Step 2: Categories & Expense Loop -->
+  <line x1="490" y1="286" x2="490" y2="308" stroke="#7C3AED" stroke-width="2" class="pulse" marker-end="url(#bArrPurple)"/>
+  <text x="506" y="301" class="sans" font-size="11" font-weight="700" fill="#16A34A">Yes</text>
+  <rect x="275" y="310" width="430" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="490" y="332" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1E40AF">Categories &amp; Actual Expense Menu Loop</text>
+  <text x="490" y="350" text-anchor="middle" class="sans" font-size="11.5" fill="#1E3A8A">Custom categories, planned PKR, record/update/delete expenses (save JSON)</text>
+
+  <!-- Step 3: Calculate Summary -->
+  <line x1="490" y1="366" x2="490" y2="388" stroke="#7C3AED" stroke-width="2" class="pulse" marker-end="url(#bArrPurple)"/>
+  <rect x="275" y="390" width="430" height="52" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="490" y="412" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#5B21B6">Calculate Summary (Counter &amp; defaultdict)</text>
+  <text x="490" y="430" text-anchor="middle" class="sans" font-size="11.5" fill="#4C1D95">Total Planned, Total Actual, Remaining Balance, Savings &amp; Savings %</text>
+
+  <!-- Decision 2: Overspending Check -->
+  <line x1="490" y1="442" x2="490" y2="464" stroke="#7C3AED" stroke-width="2" class="pulse" marker-end="url(#bArrPurple)"/>
+  <polygon points="490,466 635,504 490,542 345,504" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="490" y="500" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#5B21B6">Actual &gt; Planned or</text>
+  <text x="490" y="516" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#5B21B6">Total Available?</text>
+
+  <!-- Overspending Alert -->
+  <line x1="635" y1="504" x2="708" y2="504" stroke="#DC2626" stroke-width="2" marker-end="url(#bArrRed)"/>
+  <text x="670" y="496" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#DC2626">Yes</text>
+  <rect x="710" y="472" width="242" height="64" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="831" y="495" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#991B1B">Flag Overspending Alerts</text>
+  <text x="831" y="513" text-anchor="middle" class="sans" font-size="11" fill="#7F1D1D">Mark OVERSPENT categories &amp;</text>
+  <text x="831" y="527" text-anchor="middle" class="sans" font-size="11" fill="#7F1D1D">overall deficit in summary/PDF</text>
+  <path d="M 831 472 L 831 338 L 707 338" fill="none" stroke="#D97706" stroke-width="1.8" class="pulse" marker-end="url(#bArrAmber)"/>
+  <text x="842" y="405" class="sans" font-size="10.5" font-weight="600" fill="#92400E">Adjust expenses</text>
+
+  <!-- Unconfirmed check -->
+  <line x1="345" y1="504" x2="258" y2="504" stroke="#D97706" stroke-width="2" marker-end="url(#bArrAmber)"/>
+  <text x="301" y="496" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#D97706">Unconfirmed</text>
+  <rect x="34" y="476" width="222" height="56" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="145" y="500" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#92400E">Block Final PDF</text>
+  <text x="145" y="518" text-anchor="middle" class="sans" font-size="11" fill="#78350F">Confirm budget first to export</text>
+
+  <!-- Confirm & PDF -->
+  <line x1="490" y1="542" x2="490" y2="572" stroke="#16A34A" stroke-width="2" class="pulse" marker-end="url(#bArrGreen)"/>
+  <text x="546" y="561" class="sans" font-size="11" font-weight="700" fill="#16A34A">Confirm &amp; Export</text>
+  <rect x="275" y="574" width="430" height="56" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="490" y="598" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#166534">Save data/budgets.json &amp; Generate Monthly PDF</text>
+  <text x="490" y="616" text-anchor="middle" class="sans" font-size="11.5" fill="#14532D">Includes category table, savings %, alerts &amp; developer footer — End</text>
+</svg>

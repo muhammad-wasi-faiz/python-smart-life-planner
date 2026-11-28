@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-label="Smart Life Planner UML Class Diagram">
+  <defs>
+    <marker id="inheritArrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+    </marker>
+    <marker id="inheritGreen" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6"/>
+    </marker>
+    <marker id="depArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#475569"/>
+    </marker>
+    <marker id="compDiamond" markerWidth="12" markerHeight="10" refX="1" refY="5" orient="auto">
+      <path d="M1,5 L6,1 L11,5 L6,9 Z" fill="#7C3AED"/>
+    </marker>
+    <style>
+      .sans { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      @keyframes flowDash { to { stroke-dashoffset: -18; } }
+      .dep { stroke-dasharray: 5 4; animation: flowDash 1.8s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="680" fill="#FFFFFF"/>
+
+  <text x="560" y="30" text-anchor="middle" class="sans" font-size="20" font-weight="700" fill="#0F172A">Smart Life Planner — UML Class Diagram</text>
+  <text x="560" y="50" text-anchor="middle" class="sans" font-size="12" fill="#475569">Domain models (BaseRecord inheritance), services, ReportLab PDF generator, DataManager, and SmartLifePlanner CLI</text>
+
+  <!-- Row 1: BaseRecord (left) & BaseReportGenerator (right) -->
+  <g transform="translate(215, 70)">
+    <rect width="230" height="92" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+    <line x1="0" y1="26" x2="230" y2="26" stroke="#2563EB" stroke-width="1.2"/>
+    <text x="115" y="18" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#1E40AF">BaseRecord</text>
+    <text x="10" y="44" class="sans" font-size="10.5" fill="#1E3A8A">- _record_id, _created_at, _confirmed</text>
+    <text x="10" y="62" class="sans" font-size="10.5" fill="#1E3A8A">+ confirm(), unconfirm()</text>
+    <text x="10" y="78" class="sans" font-size="10.5" fill="#1E3A8A">+ to_dict()</text>
+  </g>
+
+  <g transform="translate(690, 70)">
+    <rect width="250" height="92" rx="6" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8"/>
+    <line x1="0" y1="26" x2="250" y2="26" stroke="#16A34A" stroke-width="1.2"/>
+    <text x="125" y="18" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#166534">BaseReportGenerator</text>
+    <text x="10" y="44" class="sans" font-size="10.5" fill="#14532D">- _data_manager: DataManager</text>
+    <text x="10" y="62" class="sans" font-size="10.5" fill="#14532D">+ generate_report_id()</text>
+    <text x="10" y="78" class="sans" font-size="10.5" fill="#14532D">+ get_developer_info()</text>
+  </g>
+
+  <!-- Row 2: TripPlan, Expense, Budget (inherit BaseRecord) & Destination -->
+  <g transform="translate(24, 210)">
+    <rect width="176" height="114" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+    <rect width="176" height="26" rx="6" fill="#EFF6FF"/>
+    <rect y="16" width="176" height="10" fill="#EFF6FF"/>
+    <text x="88" y="18" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#1E40AF">Destination</text>
+    <text x="8" y="44" class="sans" font-size="10" fill="#334155">+ name, region, category</text>
+    <text x="8" y="59" class="sans" font-size="10" fill="#334155">+ transport/room/food</text>
+    <text x="8" y="74" class="sans" font-size="10" fill="#334155">+ room_capacity, highlights</text>
+    <text x="8" y="92" class="sans" font-size="10" fill="#334155">+ from_dict(), to_dict()</text>
+  </g>
+
+  <g transform="translate(216, 210)">
+    <rect width="186" height="114" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+    <rect width="186" height="26" rx="6" fill="#EFF6FF"/>
+    <rect y="16" width="186" height="10" fill="#EFF6FF"/>
+    <text x="93" y="18" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#1E40AF">TripPlan</text>
+    <text x="8" y="44" class="sans" font-size="10" fill="#334155">- available_budget, travellers</text>
+    <text x="8" y="59" class="sans" font-size="10" fill="#334155">- days, nights, preferences</text>
+    <text x="8" y="74" class="sans" font-size="10" fill="#334155">+ update_evaluation()</text>
+    <text x="8" y="89" class="sans" font-size="10" fill="#334155">+ clone(), from_dict()</text>
+  </g>
+
+  <g transform="translate(418, 210)">
+    <rect width="206" height="114" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+    <rect width="206" height="26" rx="6" fill="#EFF6FF"/>
+    <rect y="16" width="206" height="10" fill="#EFF6FF"/>
+    <text x="103" y="18" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#1E40AF">Budget</text>
+    <text x="8" y="44" class="sans" font-size="10" fill="#334155">- month, budget_type, total</text>
+    <text x="8" y="59" class="sans" font-size="10" fill="#334155">- _categories, _expenses</text>
+    <text x="8" y="74" class="sans" font-size="10" fill="#334155">+ add/update/delete_expense()</text>
+    <text x="8" y="89" class="sans" font-size="10" fill="#334155">+ get_category_totals() [Counter]</text>
+    <text x="8" y="104" class="sans" font-size="10" fill="#334155">+ get_expenses_by_category()</text>
+  </g>
+
+  <g transform="translate(418, 354)">
+    <rect width="206" height="84" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+    <rect width="206" height="24" rx="6" fill="#EFF6FF"/>
+    <rect y="14" width="206" height="10" fill="#EFF6FF"/>
+    <text x="103" y="17" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#1E40AF">Expense</text>
+    <text x="8" y="42" class="sans" font-size="10" fill="#334155">- expense_id, category, amount</text>
+    <text x="8" y="57" class="sans" font-size="10" fill="#334155">- description, date</text>
+    <text x="8" y="72" class="sans" font-size="10" fill="#334155">+ update(), from_dict()</text>
+  </g>
+
+  <!-- Inheritance lines to BaseRecord -->
+  <line x1="309" y1="210" x2="309" y2="164" stroke="#2563EB" stroke-width="1.6" marker-end="url(#inheritArrow)"/>
+  <path d="M 521 210 L 521 186 L 360 186 L 360 164" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#inheritArrow)"/>
+  <!-- Budget contains Expense -->
+  <line x1="521" y1="324" x2="521" y2="352" stroke="#7C3AED" stroke-width="1.6" marker-start="url(#compDiamond)" marker-end="url(#depArrow)"/>
+
+  <!-- ReportGenerator & PDFReportGenerator (inherit BaseReportGenerator) -->
+  <g transform="translate(656, 210)">
+    <rect width="206" height="102" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6"/>
+    <rect width="206" height="26" rx="6" fill="#F0FDF4"/>
+    <rect y="16" width="206" height="10" fill="#F0FDF4"/>
+    <text x="103" y="18" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#166534">ReportGenerator</text>
+    <text x="8" y="44" class="sans" font-size="10" fill="#334155">+ build_trip_report_data()</text>
+    <text x="8" y="60" class="sans" font-size="10" fill="#334155">+ build_budget_report_data()</text>
+    <text x="8" y="76" class="sans" font-size="10" fill="#334155">+ format_trip_summary_text()</text>
+    <text x="8" y="92" class="sans" font-size="10" fill="#334155">+ format_budget_summary_text()</text>
+  </g>
+
+  <g transform="translate(884, 210)">
+    <rect width="212" height="102" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6"/>
+    <rect width="212" height="26" rx="6" fill="#F0FDF4"/>
+    <rect y="16" width="212" height="10" fill="#F0FDF4"/>
+    <text x="106" y="18" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#166534">PDFReportGenerator</text>
+    <text x="8" y="44" class="sans" font-size="10" fill="#334155">- _report_generator</text>
+    <text x="8" y="60" class="sans" font-size="10" fill="#334155">+ generate_trip_pdf()</text>
+    <text x="8" y="76" class="sans" font-size="10" fill="#334155">+ generate_budget_pdf()</text>
+    <text x="8" y="92" class="sans" font-size="10" fill="#334155">- _render_pdf() [_FooterCanvas]</text>
+  </g>
+
+  <path d="M 759 210 L 759 186 L 795 186 L 795 164" fill="none" stroke="#16A34A" stroke-width="1.6" marker-end="url(#inheritGreen)"/>
+  <path d="M 990 210 L 990 186 L 835 186 L 835 164" fill="none" stroke="#16A34A" stroke-width="1.6" marker-end="url(#inheritGreen)"/>
+
+  <!-- Row 3: Services -->
+  <g transform="translate(24, 372)">
+    <rect width="176" height="84" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+    <text x="88" y="20" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#5B21B6">TripCostCalculator</text>
+    <line x1="0" y1="28" x2="176" y2="28" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="8" y="46" class="sans" font-size="10" fill="#4C1D95">- _emergency_rate = 0.10</text>
+    <text x="8" y="64" class="sans" font-size="10" fill="#4C1D95">+ calculate() -&gt; Breakdown</text>
+  </g>
+
+  <g transform="translate(216, 372)">
+    <rect width="186" height="84" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+    <text x="93" y="20" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#5B21B6">TripFeasibilityChecker</text>
+    <line x1="0" y1="28" x2="186" y2="28" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="8" y="46" class="sans" font-size="10" fill="#4C1D95">+ evaluate(breakdown)</text>
+    <text x="8" y="64" class="sans" font-size="10" fill="#4C1D95">+ Within / Exact / Over</text>
+  </g>
+
+  <g transform="translate(24, 480)">
+    <rect width="176" height="84" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+    <text x="88" y="20" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#92400E">TripOptimizer</text>
+    <line x1="0" y1="28" x2="176" y2="28" stroke="#FCD34D" stroke-width="1"/>
+    <text x="8" y="46" class="sans" font-size="10" fill="#78350F">+ find_max_feasible_travellers()</text>
+    <text x="8" y="61" class="sans" font-size="10" fill="#78350F">+ find_feasible_duration()</text>
+    <text x="8" y="76" class="sans" font-size="10" fill="#78350F">+ optimize() -&gt; ranked list</text>
+  </g>
+
+  <g transform="translate(216, 480)">
+    <rect width="186" height="84" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+    <text x="93" y="20" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#5B21B6">TripPlanner</text>
+    <line x1="0" y1="28" x2="186" y2="28" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="8" y="45" class="sans" font-size="10" fill="#4C1D95">+ create_trip_plan()</text>
+    <text x="8" y="60" class="sans" font-size="10" fill="#4C1D95">+ modify_draft() / cancel_draft()</text>
+    <text x="8" y="75" class="sans" font-size="10" fill="#4C1D95">+ confirm_draft() [deque log]</text>
+  </g>
+
+  <g transform="translate(418, 480)">
+    <rect width="206" height="84" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+    <text x="103" y="20" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#5B21B6">MonthlyBudgetManager</text>
+    <line x1="0" y1="28" x2="206" y2="28" stroke="#C4B5FD" stroke-width="1"/>
+    <text x="8" y="45" class="sans" font-size="10" fill="#4C1D95">+ create_budget(), select_budget()</text>
+    <text x="8" y="60" class="sans" font-size="10" fill="#4C1D95">+ record/update/delete_expense()</text>
+    <text x="8" y="75" class="sans" font-size="10" fill="#4C1D95">+ calculate_summary(), confirm()</text>
+  </g>
+
+  <g transform="translate(736, 372)">
+    <rect width="290" height="92" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="145" y="20" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#1E40AF">DataManager</text>
+    <line x1="0" y1="28" x2="290" y2="28" stroke="#93C5FD" stroke-width="1"/>
+    <text x="10" y="46" class="sans" font-size="10" fill="#1E3A8A">+ load_destinations_raw(), load_developer_config()</text>
+    <text x="10" y="62" class="sans" font-size="10" fill="#1E3A8A">+ load_trips_raw() / save_trips_raw()</text>
+    <text x="10" y="78" class="sans" font-size="10" fill="#1E3A8A">+ load_budgets_raw() / save_budgets_raw()</text>
+  </g>
+
+  <!-- SmartLifePlanner Controller at bottom -->
+  <g transform="translate(300, 588)">
+    <rect width="520" height="72" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.8"/>
+    <text x="260" y="22" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">SmartLifePlanner (main.py)</text>
+    <text x="260" y="41" text-anchor="middle" class="sans" font-size="10.5" fill="#CBD5E1">Coordinates TripPlanner, MonthlyBudgetManager, ReportGenerator &amp; PDFReportGenerator</text>
+    <text x="260" y="58" text-anchor="middle" class="sans" font-size="10.5" fill="#34D399">+ run(), trip_planner_menu(), budget_manager_menu(), view_previous_reports()</text>
+  </g>
+
+  <!-- Dependency arrows -->
+  <line x1="309" y1="564" x2="430" y2="586" stroke="#475569" stroke-width="1.5" class="dep" marker-end="url(#depArrow)"/>
+  <line x1="521" y1="564" x2="540" y2="586" stroke="#475569" stroke-width="1.5" class="dep" marker-end="url(#depArrow)"/>
+  <path d="M 1046 312 L 1046 624 L 822 624" fill="none" stroke="#475569" stroke-width="1.5" class="dep" marker-end="url(#depArrow)"/>
+  <line x1="200" y1="522" x2="214" y2="522" stroke="#475569" stroke-width="1.5" class="dep" marker-end="url(#depArrow)"/>
+  <line x1="309" y1="456" x2="309" y2="478" stroke="#475569" stroke-width="1.5" class="dep" marker-end="url(#depArrow)"/>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 650" width="980" height="650" role="img" aria-label="Pakistan Trip Planner Flowchart">
+  <defs>
+    <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#2563EB"/></marker>
+    <marker id="arrPurple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#7C3AED"/></marker>
+    <marker id="arrGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#16A34A"/></marker>
+    <marker id="arrRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#DC2626"/></marker>
+    <marker id="arrAmber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#D97706"/></marker>
+    <style>
+      .sans { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      @keyframes flowDash { to { stroke-dashoffset: -20; } }
+      .pulse { stroke-dasharray: 5 5; animation: flowDash 1.3s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="980" height="650" fill="#FFFFFF"/>
+
+  <text x="490" y="32" text-anchor="middle" class="sans" font-size="20" font-weight="700" fill="#0F172A">Module 1: Pakistan Trip Planner — Program Flow</text>
+  <text x="490" y="52" text-anchor="middle" class="sans" font-size="12.5" fill="#475569">Input validation, PKR calculation, feasibility classification, dynamic optimization, and draft confirmation</text>
+
+  <!-- Start -->
+  <rect x="390" y="72" width="200" height="38" rx="19" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="490" y="96" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1E40AF">Start Trip Planner</text>
+
+  <!-- Step 1: Inputs -->
+  <line x1="490" y1="110" x2="490" y2="132" stroke="#2563EB" stroke-width="2" class="pulse" marker-end="url(#arrBlue)"/>
+  <rect x="290" y="134" width="400" height="52" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="490" y="156" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1E40AF">Collect Trip Inputs</text>
+  <text x="490" y="174" text-anchor="middle" class="sans" font-size="11.5" fill="#1E3A8A">Budget, Pax (1-50), Destination, City, Days/Nights, Preferences</text>
+
+  <!-- Decision 1: Input Validation -->
+  <line x1="490" y1="186" x2="490" y2="208" stroke="#7C3AED" stroke-width="2" class="pulse" marker-end="url(#arrPurple)"/>
+  <polygon points="490,210 620,248 490,286 360,248" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="490" y="244" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#5B21B6">Valid Inputs &amp;</text>
+  <text x="490" y="260" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#5B21B6">0 &lt;= nights &lt;= days?</text>
+
+  <!-- Invalid branch (Red) -->
+  <line x1="360" y1="248" x2="258" y2="248" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="309" y="240" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#DC2626">No</text>
+  <rect x="42" y="220" width="214" height="56" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="149" y="244" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#991B1B">Show Validation Error</text>
+  <text x="149" y="262" text-anchor="middle" class="sans" font-size="11" fill="#7F1D1D">Re-prompt without crashing</text>
+  <path d="M 149 220 L 149 160 L 288 160" fill="none" stroke="#DC2626" stroke-width="1.8" class="pulse" marker-end="url(#arrRed)"/>
+
+  <!-- Step 2: Cost Calculation -->
+  <line x1="490" y1="286" x2="490" y2="308" stroke="#7C3AED" stroke-width="2" class="pulse" marker-end="url(#arrPurple)"/>
+  <text x="506" y="301" class="sans" font-size="11" font-weight="700" fill="#16A34A">Yes</text>
+  <rect x="285" y="310" width="410" height="52" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="490" y="332" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#5B21B6">TripCostCalculator + Itinerary Generator</text>
+  <text x="490" y="350" text-anchor="middle" class="sans" font-size="11.5" fill="#4C1D95">Transport, Rooms, Stay (0 if 0N), Food, Activities, 10% Emergency</text>
+
+  <!-- Decision 2: Feasibility Check -->
+  <line x1="490" y1="362" x2="490" y2="384" stroke="#7C3AED" stroke-width="2" class="pulse" marker-end="url(#arrPurple)"/>
+  <polygon points="490,386 630,424 490,462 350,424" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="490" y="420" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#5B21B6">Total Cost &lt;=</text>
+  <text x="490" y="436" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#5B21B6">Available Budget?</text>
+
+  <!-- Over Budget -> Optimizer (Amber/Red) -->
+  <line x1="630" y1="424" x2="704" y2="424" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="665" y="416" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#DC2626">Over Budget</text>
+  <rect x="706" y="384" width="246" height="80" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="829" y="405" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#92400E">TripOptimizer Engine</text>
+  <text x="829" y="423" text-anchor="middle" class="sans" font-size="11" fill="#78350F">Explain shortage &amp; rank strictly</text>
+  <text x="829" y="439" text-anchor="middle" class="sans" font-size="11" fill="#78350F">affordable alternatives (pax, days,</text>
+  <text x="829" y="454" text-anchor="middle" class="sans" font-size="11" fill="#78350F">destinations, or preferences)</text>
+
+  <!-- Draft Modification Loop -->
+  <path d="M 829 464 L 829 514 L 642 514" fill="none" stroke="#D97706" stroke-width="2" class="pulse" marker-end="url(#arrAmber)"/>
+  <text x="748" y="506" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#92400E">Apply / Modify Draft</text>
+
+  <!-- Decision 3: Confirm or Cancel Draft -->
+  <line x1="490" y1="462" x2="490" y2="484" stroke="#16A34A" stroke-width="2" class="pulse" marker-end="url(#arrGreen)"/>
+  <text x="546" y="477" class="sans" font-size="11" font-weight="700" fill="#16A34A">Within / Exact</text>
+  <polygon points="490,486 640,518 490,550 340,518" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="490" y="514" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#92400E">Confirm Draft</text>
+  <text x="490" y="530" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#92400E">or Cancel?</text>
+
+  <!-- Cancel branch -->
+  <line x1="340" y1="518" x2="258" y2="518" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="299" y="510" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#DC2626">Cancel</text>
+  <rect x="34" y="490" width="222" height="56" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="145" y="514" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#991B1B">Discard Draft Changes</text>
+  <text x="145" y="532" text-anchor="middle" class="sans" font-size="11" fill="#7F1D1D">Preserve prior confirmed trip</text>
+
+  <!-- Confirm & PDF (Green) -->
+  <line x1="490" y1="550" x2="490" y2="574" stroke="#16A34A" stroke-width="2" class="pulse" marker-end="url(#arrGreen)"/>
+  <text x="518" y="566" class="sans" font-size="11" font-weight="700" fill="#16A34A">Confirm</text>
+  <rect x="275" y="576" width="430" height="54" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="490" y="599" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#166534">Save to data/trips.json &amp; Generate Trip PDF</text>
+  <text x="490" y="617" text-anchor="middle" class="sans" font-size="11.5" fill="#14532D">Unique file in reports/ with itinerary &amp; developer footer — End</text>
+</svg>

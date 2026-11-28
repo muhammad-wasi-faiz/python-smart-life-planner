@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 44" width="250" height="44" role="img" aria-label="Open Live Preview">
+  <defs>
+    <linearGradient id="btnGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F4C5C"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="248" height="42" rx="21" fill="url(#btnGrad)" stroke="#86EFAC" stroke-width="1.5"/>
+  <circle cx="28" cy="22" r="5.5" fill="#4ADE80">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="128" y="27" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#FFFFFF">Open Live Preview</text>
+  <path d="M214,17 L222,22 L214,27" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

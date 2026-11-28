@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260" role="img" aria-label="Smart Life Planner Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B253A"/>
+      <stop offset="55%" stop-color="#0F4C5C"/>
+      <stop offset="100%" stop-color="#1D7874"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      @keyframes floatGlow {
+        0%, 100% { opacity: 0.16; transform: translateY(0px); }
+        50% { opacity: 0.30; transform: translateY(-6px); }
+      }
+      @keyframes pulseBar {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 1; }
+      }
+      .glow { animation: floatGlow 5s ease-in-out infinite; }
+      .bar { animation: pulseBar 3s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="260" rx="14" fill="url(#bgGrad)"/>
+
+  <!-- Subtle animated decorative geometry -->
+  <circle class="glow" cx="890" cy="40" r="95" fill="#38BDF8"/>
+  <circle class="glow" cx="80" cy="240" r="70" fill="#34D399"/>
+  <rect class="bar" x="42" y="34" width="6" height="192" rx="3" fill="url(#accentGrad)"/>
+
+  <!-- Title & Subtitle -->
+  <text x="64" y="72" class="sans" font-size="34" font-weight="700" fill="#FFFFFF">Smart Life Planner</text>
+  <text x="64" y="102" class="sans" font-size="13.5" fill="#CBD5E1">Pakistan Trip Planner &amp; Monthly Budget Manager — CLI &amp; PDF Reports</text>
+
+  <!-- Concept Chips -->
+  <g transform="translate(64, 124)">
+    <rect x="0" y="0" width="90" height="28" rx="14" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1"/>
+    <text x="45" y="18.5" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#E0F2FE">Python 3.10+</text>
+
+    <rect x="98" y="0" width="88" height="28" rx="14" fill="#1E3A5F" stroke="#34D399" stroke-width="1"/>
+    <text x="142" y="18.5" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#DCFCE7">OOP Design</text>
+
+    <rect x="194" y="0" width="88" height="28" rx="14" fill="#1E3A5F" stroke="#A78BFA" stroke-width="1"/>
+    <text x="238" y="18.5" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#EDE9FE">collections</text>
+
+    <rect x="290" y="0" width="106" height="28" rx="14" fill="#1E3A5F" stroke="#FBBF24" stroke-width="1"/>
+    <text x="343" y="18.5" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#FEF3C7">ReportLab PDF</text>
+
+    <rect x="404" y="0" width="108" height="28" rx="14" fill="#1E3A5F" stroke="#60A5FA" stroke-width="1"/>
+    <text x="458" y="18.5" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#DBEAFE">96 Pytest Cases</text>
+  </g>
+
+  <!-- Bottom quick stats bar -->
+  <g transform="translate(64, 178)">
+    <rect x="0" y="0" width="512" height="44" rx="8" fill="#0B1F30" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+    <text x="16" y="27" class="sans" font-size="12.5" fill="#E2E8F0">
+      <tspan fill="#34D399" font-weight="700">9</tspan> Pakistan Destinations  |
+      <tspan fill="#38BDF8" font-weight="700">6</tspan> Optimizer Strategies  |
+      <tspan fill="#FBBF24" font-weight="700">2</tspan> Budget Types  |
+      <tspan fill="#A78BFA" font-weight="700">JSON</tspan> + <tspan fill="#34D399" font-weight="700">PDF</tspan>
+    </text>
+    <circle cx="488" cy="22" r="5" fill="#34D399">
+      <animate attributeName="opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Syntax-highlighted code window -->
+  <g transform="translate(615, 30)">
+    <rect x="0" y="0" width="352" height="200" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+    <rect x="0" y="0" width="352" height="28" rx="10" fill="#1E293B"/>
+    <rect x="0" y="16" width="352" height="12" fill="#1E293B"/>
+    <circle cx="18" cy="14" r="5" fill="#EF4444"/>
+    <circle cx="34" cy="14" r="5" fill="#F59E0B"/>
+    <circle cx="50" cy="14" r="5" fill="#22C55E"/>
+    <text x="176" y="18" text-anchor="middle" class="mono" font-size="11" fill="#94A3B8">services/trip_planner.py</text>
+
+    <text x="16" y="54" class="mono" font-size="11.5" fill="#C084FC">ev <tspan fill="#E2E8F0">=</tspan> <tspan fill="#38BDF8">planner</tspan><tspan fill="#E2E8F0">.create_trip_plan(</tspan></text>
+    <text x="28" y="74" class="mono" font-size="11.5" fill="#93C5FD">available_budget<tspan fill="#E2E8F0">=</tspan><tspan fill="#34D399">90000</tspan><tspan fill="#E2E8F0">,</tspan></text>
+    <text x="28" y="94" class="mono" font-size="11.5" fill="#93C5FD">destination_name<tspan fill="#E2E8F0">=</tspan><tspan fill="#FBBF24">"Hunza"</tspan><tspan fill="#E2E8F0">,</tspan></text>
+    <text x="28" y="114" class="mono" font-size="11.5" fill="#93C5FD">travellers<tspan fill="#E2E8F0">=</tspan><tspan fill="#34D399">4</tspan><tspan fill="#E2E8F0">, days=</tspan><tspan fill="#34D399">4</tspan><tspan fill="#E2E8F0">, nights=</tspan><tspan fill="#34D399">3</tspan></text>
+    <text x="16" y="134" class="mono" font-size="11.5" fill="#E2E8F0">)</text>
+    <text x="16" y="158" class="mono" font-size="11.5" fill="#C084FC">if not <tspan fill="#E2E8F0">ev[</tspan><tspan fill="#FBBF24">"feasibility"</tspan><tspan fill="#E2E8F0">][</tspan><tspan fill="#FBBF24">"is_feasible"</tspan><tspan fill="#E2E8F0">]:</tspan></text>
+    <text x="28" y="178" class="mono" font-size="11.5" fill="#38BDF8">planner<tspan fill="#E2E8F0">.get_optimization_report()</tspan></text>
+  </g>
+</svg>
